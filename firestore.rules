@@ -4,7 +4,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     // Replace this email with the same single Admin Gmail configured in script.js.
     function isAdmin() {
-      return signedIn() && request.auth.token.email == "PUT_YOUR_ADMIN_GMAIL_HERE";
+      return signedIn() && request.auth.token.email == "ansar51666@gmail.com";
     }
     match /users/{uid} {
       allow create: if signedIn()

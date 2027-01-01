@@ -9,7 +9,7 @@ const firebaseConfig = {
   projectId: "PASTE_PROJECT_ID",
   appId: "PASTE_FIREBASE_APP_ID"
 };
-const ADMIN_EMAIL = "PUT_YOUR_ADMIN_GMAIL_HERE".toLowerCase();
+const ADMIN_EMAIL = "ansar51666@gmail.com".toLowerCase();
 
 const $ = id => document.getElementById(id);
 const modal = $("authModal"), message = $("authMessage");
