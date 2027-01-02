@@ -4,599 +4,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AKS OFFICIAL | Secure Portal</title>
+<title>AKS OFFICIAL | Dashboard</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+min-height:100vh;
+background:radial-gradient(circle at top,#19283a,#070b14 75%);
+color:white;padding:20px;
+display:flex;align-items:center;justify-content:center
 }
-
-body {
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #19283a, #070b14 75%);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px 15px;
+.container{
+width:100%;max-width:630px;
+background:#131d2e;
+border:1px solid #b18b43;
+border-radius:25px;padding:30px;
+box-shadow:0 15px 50px #0008
 }
-
-.container {
-  width: 100%;
-  max-width: 630px;
-  background: rgba(19, 29, 46, 0.96);
-  border: 1px solid #b18b43;
-  border-radius: 35px;
-  padding: 45px 38px;
-  box-shadow: 0 15px 50px rgba(0,0,0,.5);
+.logo{text-align:center;margin-bottom:25px}
+.logo h1{font-size:55px;color:#e8b84f}
+.logo p{letter-spacing:7px;color:#e8c875}
+h2{text-align:center;margin:15px 0}
+.subtitle{text-align:center;color:#aab5c5;margin-bottom:25px}
+label{display:block;margin:12px 0;font-weight:bold}
+input{
+width:100%;padding:16px;margin-bottom:12px;
+border-radius:12px;border:1px solid #303b4d;
+background:#090f1c;color:white;font-size:16px
 }
-
-.logo {
-  text-align: center;
-  margin-bottom: 30px;
+button{
+width:100%;padding:16px;border:0;
+border-radius:12px;font-weight:bold;
+font-size:17px;cursor:pointer;margin-top:12px
 }
-
-.logo h1 {
-  color: #e8b84f;
-  font-size: 62px;
-  font-weight: 900;
-  text-shadow: 2px 4px #69451a;
+.main-btn{background:linear-gradient(110deg,#ffe19a,#c58a29);color:#17120a}
+.logout{background:#b82f39;color:white}
+.hidden{display:none}
+.message{text-align:center;color:#f4d58c;margin:15px 0;overflow-wrap:anywhere}
+.links{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.links a{color:#f2d58e;cursor:pointer;text-decoration:underline}
+.dashboard-item{
+background:#202e42;border:1px solid #45546a;
+padding:20px;border-radius:15px;margin:15px 0;text-align:center
 }
-
-.logo p {
-  color: #e8c875;
-  letter-spacing: 9px;
-  font-weight: bold;
-  margin-top: 5px;
+.whatsapp{
+position:fixed;bottom:20px;right:15px;
+background:#20c76b;color:white;
+padding:15px 18px;border-radius:40px;
+text-decoration:none;font-weight:bold;z-index:10
 }
-
-.tagline {
-  text-align: center;
-  color: #9da9b9;
-  letter-spacing: 4px;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-h2 {
-  text-align: center;
-  font-size: 39px;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #aab5c5;
-  text-align: center;
-  margin-bottom: 35px;
-  line-height: 1.5;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-input {
-  width: 100%;
-  padding: 19px;
-  margin-bottom: 22px;
-  border: 1px solid #303b4d;
-  border-radius: 15px;
-  background: #090f1c;
-  color: white;
-  font-size: 16px;
-  outline: none;
-}
-
-input:focus {
-  border-color: #e9b94f;
-}
-
-.main-btn {
-  width: 100%;
-  padding: 19px;
-  background: linear-gradient(110deg, #ffe19a, #c58a29);
-  color: #17120a;
-  border: none;
-  border-radius: 16px;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 0;
-}
-
-.main-btn:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.links {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.links a {
-  color: #f2d58e;
-  text-decoration: underline;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-.message {
-  text-align: center;
-  margin-top: 20px;
-  line-height: 1.5;
-  color: #f4d58c;
-  overflow-wrap: anywhere;
-}
-
-.hidden {
-  display: none;
-}
-
-.whatsapp {
-  position: fixed;
-  bottom: 22px;
-  right: 18px;
-  background: #20c76b;
-  color: white;
-  border-radius: 50px;
-  padding: 15px 20px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 16px;
-  box-shadow: 0 5px 20px #0008;
-  z-index: 10;
-}
-
-.whatsapp span {
-  font-size: 22px;
-  vertical-align: middle;
-  margin-right: 5px;
-}
-
-@media(max-width: 480px) {
-  .container {
-    padding: 38px 25px;
-    border-radius: 30px;
-  }
-
-  .logo h1 {
-    font-size: 55px;
-  }
-
-  h2 {
-    font-size: 32px;
-  }
-
-  .tagline {
-    letter-spacing: 3px;
-  }
-
-  .links {
-    flex-wrap: wrap;
-  }
-}
+@media(max-width:480px){.container{padding:23px}.links{flex-wrap:wrap}}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <div class="logo">
-    <h1>AKS</h1>
-    <p>OFFICIAL</p>
-  </div>
+<div class="logo">
+<h1>AKS</h1><p>OFFICIAL</p>
+</div>
 
-  <div class="tagline">
-    SECURE DIGITAL SERVICES PORTAL
-  </div>
+<section id="loginSection">
+<h2>Welcome Back</h2>
+<p class="subtitle">Login to your AKS Dashboard</p>
 
-  <!-- LOGIN -->
-  <section id="loginSection">
+<form id="loginForm">
+<label>Email Address</label>
+<input type="email" id="loginEmail" required autocomplete="email">
 
-    <h2>Welcome Back</h2>
-    <p class="subtitle">Login to continue to your AKS dashboard.</p>
+<label>Password</label>
+<input type="password" id="loginPassword" required autocomplete="current-password">
 
-    <form id="loginForm">
+<button class="main-btn" id="loginBtn">Login to AKS</button>
+</form>
+<div class="message" id="loginMessage"></div>
+<div class="links">
+<a id="showSignup">Create Account</a>
+<a id="showReset">Forgot Password?</a>
+</div>
+</section>
 
-      <label>Email address</label>
-      <input
-        type="email"
-        id="loginEmail"
-        placeholder="you@example.com"
-        autocomplete="email"
-        required
-      >
+<section id="signupSection" class="hidden">
+<h2>Create Account</h2>
+<form id="signupForm">
+<label>Full Name</label>
+<input id="signupName" required>
+<label>Email</label>
+<input type="email" id="signupEmail" required>
+<label>Password</label>
+<input type="password" id="signupPassword" minlength="6" required>
+<button class="main-btn">Create Account</button>
+</form>
+<div id="signupMessage" class="message"></div>
+<div class="links"><a id="backLogin1">Back to Login</a></div>
+</section>
 
-      <label>Password</label>
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Your password"
-        autocomplete="current-password"
-        required
-      >
+<section id="resetSection" class="hidden">
+<h2>Reset Password</h2>
+<form id="resetForm">
+<label>Email Address</label>
+<input type="email" id="resetEmail" required>
+<button class="main-btn">Send Reset Email</button>
+</form>
+<div id="resetMessage" class="message"></div>
+<div class="links"><a id="backLogin2">Back to Login</a></div>
+</section>
 
-      <button class="main-btn" id="loginBtn" type="submit">
-        Login to AKS
-      </button>
-
-    </form>
-
-    <div class="message" id="loginMessage" role="status"></div>
-
-    <div class="links">
-      <a id="showSignup">Create new account</a>
-      <a id="showReset">Forgot password?</a>
-    </div>
-
-  </section>
-
-  <!-- SIGNUP -->
-  <section id="signupSection" class="hidden">
-
-    <h2>Create Account</h2>
-    <p class="subtitle">Register your new AKS account.</p>
-
-    <form id="signupForm">
-
-      <label>Full name</label>
-      <input
-        type="text"
-        id="signupName"
-        placeholder="Your full name"
-        required
-      >
-
-      <label>Email address</label>
-      <input
-        type="email"
-        id="signupEmail"
-        placeholder="you@example.com"
-        autocomplete="email"
-        required
-      >
-
-      <label>Password</label>
-      <input
-        type="password"
-        id="signupPassword"
-        placeholder="Minimum 6 characters"
-        minlength="6"
-        autocomplete="new-password"
-        required
-      >
-
-      <button class="main-btn" id="signupBtn" type="submit">
-        Create Account
-      </button>
-
-    </form>
-
-    <div class="message" id="signupMessage" role="status"></div>
-
-    <div class="links">
-      <a id="backLogin1">Already have an account? Login</a>
-    </div>
-
-  </section>
-
-  <!-- PASSWORD RESET -->
-  <section id="resetSection" class="hidden">
-
-    <h2>Reset Password</h2>
-    <p class="subtitle">
-      Enter your registered email to receive a password reset link.
-    </p>
-
-    <form id="resetForm">
-
-      <label>Email address</label>
-      <input
-        type="email"
-        id="resetEmail"
-        placeholder="Your registered email"
-        required
-      >
-
-      <button class="main-btn" id="resetBtn" type="submit">
-        Send Reset Email
-      </button>
-
-    </form>
-
-    <div class="message" id="resetMessage" role="status"></div>
-
-    <div class="links">
-      <a id="backLogin2">Back to Login</a>
-    </div>
-
-  </section>
-
-  <!-- LOGGED IN -->
-  <section id="successSection" class="hidden">
-
-    <h2>Welcome!</h2>
-    <p class="subtitle">You have successfully logged in.</p>
-
-    <div class="message" id="userInfo"></div>
-
-    <button class="main-btn" id="logoutBtn" type="button">
-      Logout
-    </button>
-
-  </section>
+<section id="dashboardSection" class="hidden">
+<h2>AKS Dashboard</h2>
+<p class="subtitle">Welcome to your secure portal</p>
+<div class="dashboard-item">
+<h3>Account Status</h3>
+<p>Successfully Logged In</p>
+</div>
+<div class="dashboard-item">
+<h3>Your Email</h3>
+<p id="userInfo"></p>
+</div>
+<div class="dashboard-item">
+<h3>Customer Support</h3>
+<p>WhatsApp Support 24/7</p>
+<p>03333997576</p>
+</div>
+<button class="logout" id="logoutBtn">Logout</button>
+</section>
 
 </div>
 
-<!-- WHATSAPP HELPLINE -->
-<a
-  class="whatsapp"
-  href="https://wa.me/923XXXXXXXXX"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <span>☏</span> WhatsApp Help
+<a class="whatsapp"
+href="https://wa.me/923333997576"
+target="_blank" rel="noopener noreferrer">
+☏ WhatsApp Help
 </a>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  signOut,
-  onAuthStateChanged,
-  updateProfile
-}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,sendPasswordResetEmail,
+signOut,onAuthStateChanged,updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-
-/* FIREBASE CONFIG */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyB_hVzmkxMdlVcy6cSGgewlMJmbIBOjdDI",
-  authDomain: "aks-official-8c11b.firebaseapp.com",
-  projectId: "aks-official-8c11b",
-  storageBucket: "aks-official-8c11b.firebasestorage.app",
-  messagingSenderId: "482305999856",
-  appId: "1:482305999856:web:1a7545f11656270cc1d335"
+const firebaseConfig={
+apiKey:"AIzaSyB_hVzmkxMdlVcy6cSGgewlMJmbIBOjdDI",
+authDomain:"aks-official-8c11b.firebaseapp.com",
+projectId:"aks-official-8c11b",
+storageBucket:"aks-official-8c11b.firebasestorage.app",
+messagingSenderId:"482305999856",
+appId:"1:482305999856:web:1a7545f11656270cc1d335"
 };
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 
-/* INITIALIZE FIREBASE */
+const sections=["loginSection","signupSection","resetSection","dashboardSection"];
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-
-/* PAGE ELEMENTS */
-
-const loginSection = document.getElementById("loginSection");
-const signupSection = document.getElementById("signupSection");
-const resetSection = document.getElementById("resetSection");
-const successSection = document.getElementById("successSection");
-
-
-function showSection(section) {
-  loginSection.classList.add("hidden");
-  signupSection.classList.add("hidden");
-  resetSection.classList.add("hidden");
-  successSection.classList.add("hidden");
-
-  section.classList.remove("hidden");
+function show(id){
+sections.forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
 
-function showMessage(id, message, isError = false) {
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.style.color = isError ? "#ff8585" : "#f4d58c";
+function msg(id,text,error=false){
+const el=document.getElementById(id);
+el.textContent=text;
+el.style.color=error?"#ff8585":"#f4d58c";
 }
 
-function firebaseError(error) {
-  const errors = {
-    "auth/invalid-email": "Please enter a valid email address.",
-    "auth/user-not-found": "No account found with this email.",
-    "auth/wrong-password": "Incorrect password.",
-    "auth/invalid-credential": "Email or password is incorrect.",
-    "auth/email-already-in-use": "This email is already registered.",
-    "auth/weak-password": "Password must contain at least 6 characters.",
-    "auth/too-many-requests": "Too many attempts. Please try again later.",
-    "auth/network-request-failed": "Internet connection problem.",
-    "auth/operation-not-allowed": "Enable Email/Password in Firebase Authentication.",
-    "auth/unauthorized-domain": "Add this website domain to Firebase Authorized domains."
-  };
-
-  return errors[error.code] || error.message || "Something went wrong.";
+function errorText(e){
+const errors={
+"auth/invalid-credential":"Email or password is incorrect.",
+"auth/user-not-found":"Account not found.",
+"auth/email-already-in-use":"Email already registered.",
+"auth/weak-password":"Password must have at least 6 characters.",
+"auth/unauthorized-domain":"Add this website to Firebase Authorized Domains.",
+"auth/operation-not-allowed":"Enable Email/Password sign-in in Firebase.",
+"auth/network-request-failed":"Check your internet connection.",
+"auth/too-many-requests":"Too many attempts. Try again later."
+};
+return errors[e.code]||"Error: "+e.message;
 }
 
+document.getElementById("showSignup").onclick=()=>show("signupSection");
+document.getElementById("showReset").onclick=()=>{
+document.getElementById("resetEmail").value=document.getElementById("loginEmail").value;
+show("resetSection");
+};
+document.getElementById("backLogin1").onclick=()=>show("loginSection");
+document.getElementById("backLogin2").onclick=()=>show("loginSection");
 
-/* NAVIGATION */
-
-document.getElementById("showSignup").onclick = () => {
-  showSection(signupSection);
+document.getElementById("loginForm").onsubmit=async e=>{
+e.preventDefault();
+const b=document.getElementById("loginBtn");
+b.disabled=true;b.textContent="Please wait...";
+msg("loginMessage","");
+try{
+await signInWithEmailAndPassword(
+auth,
+document.getElementById("loginEmail").value.trim(),
+document.getElementById("loginPassword").value
+);
+}catch(err){msg("loginMessage",errorText(err),true);}
+finally{b.disabled=false;b.textContent="Login to AKS";}
 };
 
-document.getElementById("showReset").onclick = () => {
-  document.getElementById("resetEmail").value =
-    document.getElementById("loginEmail").value;
-
-  showSection(resetSection);
+document.getElementById("signupForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+const c=await createUserWithEmailAndPassword(
+auth,
+document.getElementById("signupEmail").value.trim(),
+document.getElementById("signupPassword").value
+);
+await updateProfile(c.user,{
+displayName:document.getElementById("signupName").value.trim()
+});
+msg("signupMessage","Account created successfully!");
+}catch(err){msg("signupMessage",errorText(err),true);}
 };
 
-document.getElementById("backLogin1").onclick = () => {
-  showSection(loginSection);
+document.getElementById("resetForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+await sendPasswordResetEmail(auth,document.getElementById("resetEmail").value.trim());
+msg("resetMessage","Check your email for reset instructions.");
+}catch(err){msg("resetMessage",errorText(err),true);}
 };
 
-document.getElementById("backLogin2").onclick = () => {
-  showSection(loginSection);
-};
-
-
-/* LOGIN */
-
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-
-  e.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const button = document.getElementById("loginBtn");
-
-  button.disabled = true;
-  button.textContent = "Please wait...";
-
-  showMessage("loginMessage", "");
-
-  try {
-
-    await signInWithEmailAndPassword(auth, email, password);
-
-  } catch (error) {
-
-    showMessage("loginMessage", firebaseError(error), true);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Login to AKS";
-
-  }
-
+onAuthStateChanged(auth,user=>{
+if(user){
+document.getElementById("userInfo").textContent=user.email||"Account";
+show("dashboardSection");
+}else{
+show("loginSection");
+}
 });
 
-
-/* SIGNUP */
-
-document.getElementById("signupForm").addEventListener("submit", async (e) => {
-
-  e.preventDefault();
-
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-
-  const button = document.getElementById("signupBtn");
-
-  button.disabled = true;
-  button.textContent = "Creating account...";
-
-  showMessage("signupMessage", "");
-
-  try {
-
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    await updateProfile(credential.user, {
-      displayName: name
-    });
-
-    showMessage("signupMessage", "Account created successfully!");
-
-  } catch (error) {
-
-    showMessage("signupMessage", firebaseError(error), true);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Create Account";
-
-  }
-
-});
-
-
-/* PASSWORD RESET */
-
-document.getElementById("resetForm").addEventListener("submit", async (e) => {
-
-  e.preventDefault();
-
-  const email = document.getElementById("resetEmail").value.trim();
-  const button = document.getElementById("resetBtn");
-
-  button.disabled = true;
-  button.textContent = "Sending...";
-
-  showMessage("resetMessage", "");
-
-  try {
-
-    await sendPasswordResetEmail(auth, email);
-
-    showMessage(
-      "resetMessage",
-      "Password reset instructions have been sent if the account exists. Check your inbox and spam folder."
-    );
-
-  } catch (error) {
-
-    showMessage("resetMessage", firebaseError(error), true);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Send Reset Email";
-
-  }
-
-});
-
-
-/* AUTH STATE */
-
-onAuthStateChanged(auth, (user) => {
-
-  if (user) {
-
-    showSection(successSection);
-
-    document.getElementById("userInfo").textContent =
-      "Logged in as: " + user.email;
-
-  } else {
-
-    showSection(loginSection);
-
-  }
-
-});
-
-
-/* LOGOUT */
-
-document.getElementById("logoutBtn").onclick = async () => {
-
-  try {
-
-    await signOut(auth);
-
-  } catch (error) {
-
-    alert(firebaseError(error));
-
-  }
-
+document.getElementById("logoutBtn").onclick=async()=>{
+await signOut(auth);
 };
-
 </script>
-
 </body>
 </html>
