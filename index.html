@@ -5,10 +5,31 @@
 <meta name="theme-color" content="#080711">
 <title>AKS OFFICIAL — Digital World</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* AKS original animated emblem — no external image or font required */
+.aks-emblem{--size:58px;width:var(--size);height:var(--size);flex:0 0 var(--size);position:relative;display:grid;place-items:center;border-radius:50%;isolation:isolate;background:radial-gradient(circle at 32% 25%,#237fc1 0,#102c56 43%,#050914 78%);border:2px solid #e9bd58;box-shadow:0 0 10px #1ccfff,0 0 25px #1474b8,inset 0 0 14px #39cfff66}
+.aks-emblem:before,.aks-emblem:after{content:"";position:absolute;inset:5px;border:2px solid #49dcff;border-radius:28%;transform:rotate(0deg);animation:aks-spin 7s linear infinite}
+.aks-emblem:after{inset:11px;border-color:#f4c967;border-radius:50%;animation-direction:reverse;animation-duration:5s}
+.aks-emblem .aks-letters{position:relative;z-index:2;color:#fff;font:900 15px/1 Arial,sans-serif;letter-spacing:1px;text-shadow:0 2px 5px #000,0 0 9px #39dfff}
+.aks-emblem .aks-ring{position:absolute;inset:-5px;border:1px dashed #f5d477;border-radius:50%;animation:aks-pulse 2.2s ease-in-out infinite}
+@keyframes aks-spin{to{transform:rotate(360deg)}}@keyframes aks-pulse{0%,100%{opacity:.35;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+.brand{display:flex!important;align-items:center;gap:12px;text-decoration:none}
+.brand .aks-emblem{--size:54px}
+.brand>span{display:flex;flex-direction:column}
+.brand>span small{display:block}
+.logoarea .planet{display:grid;place-items:center}
+.logoarea .planet-logo{font-weight:1000;letter-spacing:3px;text-shadow:0 0 12px #56dfff,0 3px 3px #000}
+.modal-card>.aks-modal-brand{display:flex;justify-content:center;margin:5px auto 14px}
+.aks-modal-brand .aks-emblem{--size:72px}
+.account-section .aks-emblem{--size:64px}
+footer .aks-emblem{--size:30px}
+@media(max-width:600px){.brand .aks-emblem{--size:45px}.aks-modal-brand .aks-emblem{--size:64px}}
+@media(prefers-reduced-motion:reduce){.aks-emblem:before,.aks-emblem:after,.aks-emblem .aks-ring{animation:none}}
+</style>
 </head>
 <body>
 <header>
-  <a class="brand" href="#home"><b>AKS</b><span>OFFICIAL PORTAL<small>Digital World</small></span></a>
+  <a class="brand" href="#home"><span class="aks-emblem" aria-label="AKS logo"><i class="aks-ring"></i><b class="aks-letters">AKS</b></span><span><b>AKS</b><small>OFFICIAL PORTAL<br>Digital World</small></span></a>
   <button id="menu" aria-label="Open menu">☰</button>
   <nav id="nav">
     <a href="#home">⌂<small>Home</small></a><a href="#services">▦<small>Services</small></a>
@@ -29,7 +50,7 @@
     <div class="crown">♛</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
     <div class="logo-base">AKS DIGITAL PLATFORM</div>
   </div>
-  <aside><h3>♧ HELPLINE 24/7 ONLINE</h3><a href="https://wa.me/923333397579" target="_blank" rel="noopener">☏ 03333997579</a>
+  <aside><h3>♧ HELPLINE 24/7 ONLINE</h3><a href="https://wa.me/923333997576" target="_blank" rel="noopener">☏ 03333997576</a>
     <span class="online">● WHATSAPP SUPPORT</span><div class="features">FAST ✦ SUPPORT ✦ RELIABLE</div><p>Always With You...</p></aside>
 </section>
 <div class="section-title" id="services">✦ OUR DIGITAL SERVICES ✦</div>
@@ -49,14 +70,15 @@
 </section>
 <section class="account-section" id="account"><div><span class="welcome">CUSTOMER PORTAL</span><h2>Create your AKS account</h2><p>Register with your email. Your account will remain pending until the administrator approves it.</p></div><button class="goldbtn" id="openSignup">CREATE ACCOUNT ↗</button></section>
 <section class="contact" id="contact"><h2>AKS 24/7 ONLINE HELPLINE</h2><p>Connect with AKS for digital services and support.</p>
-<a class="goldbtn" href="https://wa.me/923333397579" target="_blank" rel="noopener">WHATSAPP 03333997579 ↗</a>
+<a class="goldbtn" href="https://wa.me/923333997576" target="_blank" rel="noopener">WHATSAPP 03333997576 ↗</a>
 <button class="chat-fab" id="chatButton">Online Chat / WhatsApp</button>
 <p class="privacy">Use official and authorized channels for private customer information and records.</p></section>
 </main>
-<footer><span>© <span id="year"></span> AKS. All Rights Reserved.</span><span>Privacy Policy | Terms & Conditions | Contact Us</span><span>✦ AKS OFFICIAL ✦</span></footer>
+<footer><span>© <span id="year"></span> AKS. All Rights Reserved.</span><span>Privacy Policy | Terms & Conditions | Contact Us</span><span class="aks-footer"><span class="aks-emblem" aria-label="AKS logo"><i class="aks-ring"></i><b class="aks-letters">AKS</b></span> ✦ AKS OFFICIAL ✦</span></footer>
 
 <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button>
+  <div class="aks-modal-brand"><span class="aks-emblem" aria-label="AKS logo"><i class="aks-ring"></i><b class="aks-letters">AKS</b></span></div>
   <div class="welcome">AKS CUSTOMER PORTAL</div><h2 id="modalTitle">Login</h2>
   <div id="authForms">
    <form id="loginForm"><label>Email / Username</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Your Gmail address">
